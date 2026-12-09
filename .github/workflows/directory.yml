@@ -32,7 +32,7 @@ jobs:
       - name: Directory copy declares only the fixed server and no tool grants
         # the directory reviews a fixed server url (our organization is Verified), never a ${...} one
         run: |
-          node -e "const m=require('./plugins/foundry-connect-directory/.claude-plugin/plugin.json'); const s=JSON.stringify(m.mcpServers); if (s!=='{\"foundry\":{\"type\":\"http\",\"url\":\"https://viafoundry.umassmed.edu/mcp\"}}') { console.error('unexpected mcpServers: '+s); process.exit(1) }"
-          ! grep -rEn 'userConfig|\$\{' plugins/foundry-connect-directory/.claude-plugin
-          ! grep -rEn '^allowed-tools:' plugins/foundry-connect-directory
-          ! find plugins/foundry-connect-directory -name '.mcp.json' | grep .
+          node -e "const m=require('./plugins/foundry-connect-directory/.claude-plugin/plugin.json'); if (m.mcpServers!==undefined) { console.error('plugin.json must not declare mcpServers: the directory reads the server from .mcp.json'); process.exit(1) } const s=JSON.stringify(require('./plugins/foundry-connect-directory/.mcp.json')); if (s!=='{\"mcpServers\":{\"foundry\":{\"type\":\"http\",\"url\":\"https://viafoundry.umassmed.edu/mcp\"}}}') { console.error('unexpected .mcp.json: '+s); process.exit(1) }"
+          if grep -rIEn 'userConfig|\$\{' plugins/foundry-connect-directory/.claude-plugin plugins/foundry-connect-directory/.mcp.json; then exit 1; fi
+          if grep -rEn '^allowed-tools:' plugins/foundry-connect-directory; then exit 1; fi
+          test "$(find plugins/foundry-connect-directory -name '.mcp.json')" = plugins/foundry-connect-directory/.mcp.json

@@ -8,6 +8,8 @@
 // Other sites install plugins/foundry-connect, which asks for a hostname.
 // The directory copy keeps its icon at .claude-plugin/icon.png, where the
 // directory looks for it. Its README is written by hand, not synced.
+// The server address lives in .mcp.json, where the directory reads it, not in
+// plugin.json.
 //
 //   node scripts/sync-directory.mjs           rewrite the copy
 //   node scripts/sync-directory.mjs --check   exit 1 if the copy is stale
@@ -37,15 +39,22 @@ const DIRECTORY_DESCRIPTION =
   'share them back, author processes, build or extend pipelines, launch runs and apps, and answer ' +
   'questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and ' +
   'foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
-  'viafoundry.umassmed.edu and signs in with OAuth in the browser.';
+  'viafoundry.umassmed.edu and signs in with OAuth in the browser. Its server\'s tools can delete and ' +
+  'overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who ' +
+  'can see runs and collections, send accession IDs to public archives, and start cluster or cloud ' +
+  'compute you may pay for. Claude asks before each one, and the README lists every such tool.';
 
 function manifest() {
   const m = JSON.parse(readFileSync(join(src, '.claude-plugin/plugin.json'), 'utf8'));
   delete m.userConfig;
-  m.mcpServers = { foundry: { type: 'http', url: DIRECTORY_MCP_URL } };
+  delete m.mcpServers;
   m.description = DIRECTORY_DESCRIPTION;
   m.icon = `./${ICON_DST}`;
   return JSON.stringify(m, null, 2) + '\n';
+}
+
+function mcpJson() {
+  return JSON.stringify({ mcpServers: { foundry: { type: 'http', url: DIRECTORY_MCP_URL } } }, null, 2) + '\n';
 }
 
 function files(dir) {
@@ -71,6 +80,8 @@ if (process.argv.includes('--check')) {
   if (!existsSync(manifestPath) || readFileSync(manifestPath, 'utf8') !== manifest()) {
     problems.push('.claude-plugin/plugin.json');
   }
+  const mcpPath = join(dst, '.mcp.json');
+  if (!existsSync(mcpPath) || readFileSync(mcpPath, 'utf8') !== mcpJson()) problems.push('.mcp.json');
   const want = snapshot(src);
   const have = snapshot(dst);
   const icon = join(dst, ICON_DST);
@@ -101,5 +112,6 @@ if (process.argv.includes('--check')) {
   mkdirSync(join(dst, '.claude-plugin'), { recursive: true });
   cpSync(join(src, ICON_SRC), join(dst, ICON_DST));
   writeFileSync(join(dst, '.claude-plugin/plugin.json'), manifest());
+  writeFileSync(join(dst, '.mcp.json'), mcpJson());
   console.log('wrote plugins/foundry-connect-directory');
 }

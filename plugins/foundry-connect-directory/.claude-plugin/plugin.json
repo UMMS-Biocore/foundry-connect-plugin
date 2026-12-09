@@ -1,8 +1,8 @@
 {
   "name": "foundry-connect",
   "displayName": "Foundry Connect",
-  "version": "0.7.8",
-  "description": "Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, share them back, author processes, build or extend pipelines, launch runs and apps, and answer questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at viafoundry.umassmed.edu and signs in with OAuth in the browser.",
+  "version": "0.7.9",
+  "description": "Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, share them back, author processes, build or extend pipelines, launch runs and apps, and answer questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at viafoundry.umassmed.edu and signs in with OAuth in the browser. Its server's tools can delete and overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who can see runs and collections, send accession IDs to public archives, and start cluster or cloud compute you may pay for. Claude asks before each one, and the README lists every such tool.",
   "author": {
     "name": "Alper Kucukural",
     "email": "alper.kucukural@umassmed.edu"
@@ -21,11 +21,5 @@
     "mcp",
     "genomics"
   ],
-  "icon": "./.claude-plugin/icon.png",
-  "mcpServers": {
-    "foundry": {
-      "type": "http",
-      "url": "https://viafoundry.umassmed.edu/mcp"
-    }
-  }
+  "icon": "./.claude-plugin/icon.png"
 }
