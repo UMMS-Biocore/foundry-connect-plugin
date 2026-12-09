@@ -1,7 +1,7 @@
 {
   "name": "foundry-connect",
   "displayName": "Foundry Connect",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, share them back, author processes, build or extend pipelines, launch runs and apps, and answer questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at viafoundry.umassmed.edu and signs in with OAuth in the browser.",
   "author": {
     "name": "UMMS Biocore",
