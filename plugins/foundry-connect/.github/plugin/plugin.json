@@ -1,10 +1,11 @@
 {
   "name": "foundry-connect",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Run the Foundry Connect pipeline lifecycle from your assistant: explore runs, access and analyze results, share them back, author processes, build or extend pipelines, launch runs and apps, and answer questions from a project knowledge base over the Foundry Connect remote MCP server. Includes the foundry-pipelines, foundry-pipeline-dev and foundry-kb skills and the /foundry-* commands.",
   "author": {
     "name": "UMMS Biocore",
-    "email": "alper.kucukural@umassmed.edu"
+    "email": "alper.kucukural@umassmed.edu",
+    "url": "https://biocore.umassmed.edu"
   },
   "homepage": "https://github.com/UMMS-Biocore/foundry-connect-plugin",
   "repository": "https://github.com/UMMS-Biocore/foundry-connect-plugin",
