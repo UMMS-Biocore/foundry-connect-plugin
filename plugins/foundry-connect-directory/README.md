@@ -48,6 +48,31 @@ Every tool call goes to the `foundry` server at `https://viafoundry.umassmed.edu
 nothing else. Sign in uses OAuth, and the Claude app you use stores the result. The plugin never
 reads credentials from your computer.
 
+## What the server's tools can do
+
+Most `foundry` tools only read: they list and inspect runs, pipelines, processes, datasets,
+files and reports. The tools below change things, and every one of them asks for your explicit
+yes first.
+
+- **Delete or stop.** `delete_metadata_field` deletes a metadata field, and
+  `delete_process_script_asset` deletes a script file attached to a process. `workbench_delete`
+  deletes a workbench. `terminate_run`, `app_terminate`, `workbench_terminate`, `workbench_stop`,
+  `hpc_app_stop` and `workspace_cancel` stop a running run, app, workbench or job.
+- **Publish.** `reserve_process_publication` and `publish_process_revision` publish a process
+  revision: the revision is committed to the git repository connected to that process and becomes
+  permanent, so it cannot be edited or published again. `deprecate_process_revision` marks a
+  published revision as replaced.
+- **Change access.** `update_run`, `create_pipeline`, `create_pipeline_config`,
+  `create_process_config`, `import_pipeline_from_repository` and `import_process_from_repository`
+  set who can see the item: only you, a group you belong to, or everyone on the instance.
+- **Send and upload.** `upload_file` sends a file from the conversation to a report on your
+  Foundry Connect instance. Apart from the git commit that publishing makes, tools send nothing
+  outside your instance, and no tool sends email or messages.
+- **Use compute you may pay for.** `initiate_run`, `launch_app`, `hpc_app_launch`,
+  `app_execute`, `workbench_launch`, `workbench_start`, `workbench_extend` and `workspace_run`
+  start work on your cluster or cloud account. On a cloud run environment this costs money,
+  billed by your cloud provider to the account behind that environment. No tool takes a payment.
+
 ## Safety
 
 Read actions (listing runs, loading files, fetching reports) run freely. Anything that writes or
