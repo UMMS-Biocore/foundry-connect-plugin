@@ -6,8 +6,9 @@
 // review (one the user adds by hand). So the directory copy declares one
 // fixed server, the public Foundry Connect instance, with no userConfig.
 // Other sites install plugins/foundry-connect, which asks for a hostname.
-// The directory copy keeps its icon at .claude-plugin/icon.png, where the
-// directory looks for it. Its README is written by hand, not synced.
+// The directory copy ships no images: the directory refuses images and fonts
+// the plugin does not need, so it has no icon. Its README is written by hand,
+// not synced.
 // The server address lives in .mcp.json, where the directory reads it, not in
 // plugin.json.
 //
@@ -23,10 +24,6 @@ const dst = join(root, 'plugins/foundry-connect-directory');
 
 // Copied as they are. README.md is the directory copy's own file.
 const SYNCED_DIRS = ['skills', 'commands'];
-
-// The icon moves from assets/icon.png to .claude-plugin/icon.png.
-const ICON_SRC = 'assets/icon.png';
-const ICON_DST = '.claude-plugin/icon.png';
 
 // The one server the directory copy talks to. A fixed url, so it can be reviewed.
 const DIRECTORY_MCP_URL = 'https://viafoundry.umassmed.edu/mcp';
@@ -49,7 +46,7 @@ function manifest() {
   delete m.userConfig;
   delete m.mcpServers;
   m.description = DIRECTORY_DESCRIPTION;
-  m.icon = `./${ICON_DST}`;
+  delete m.icon;
   return JSON.stringify(m, null, 2) + '\n';
 }
 
@@ -84,9 +81,10 @@ if (process.argv.includes('--check')) {
   if (!existsSync(mcpPath) || readFileSync(mcpPath, 'utf8') !== mcpJson()) problems.push('.mcp.json');
   const want = snapshot(src);
   const have = snapshot(dst);
-  const icon = join(dst, ICON_DST);
-  if (!existsSync(icon) || !readFileSync(icon).equals(readFileSync(join(src, ICON_SRC)))) problems.push(ICON_DST);
-  if (existsSync(join(dst, 'assets'))) problems.push('assets/ (the icon belongs in .claude-plugin/)');
+  if (existsSync(join(dst, 'assets'))) problems.push('assets/ (the directory copy ships no images)');
+  for (const f of files(dst)) {
+    if (/\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf)$/i.test(f)) problems.push(`${relative(dst, f)} (the directory copy ships no images or fonts)`);
+  }
   for (const [k, v] of want) if (!have.has(k) || !have.get(k).equals(v)) problems.push(k);
   for (const k of have.keys()) if (!want.has(k)) problems.push(`${k} (not in foundry-connect)`);
   if (!existsSync(join(dst, 'README.md'))) problems.push('README.md (missing)');
@@ -110,7 +108,7 @@ if (process.argv.includes('--check')) {
   }
   rmSync(join(dst, 'assets'), { recursive: true, force: true });
   mkdirSync(join(dst, '.claude-plugin'), { recursive: true });
-  cpSync(join(src, ICON_SRC), join(dst, ICON_DST));
+  rmSync(join(dst, '.claude-plugin/icon.png'), { force: true });
   writeFileSync(join(dst, '.claude-plugin/plugin.json'), manifest());
   writeFileSync(join(dst, '.mcp.json'), mcpJson());
   console.log('wrote plugins/foundry-connect-directory');
