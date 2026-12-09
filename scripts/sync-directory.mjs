@@ -2,10 +2,12 @@
 // Builds plugins/foundry-connect-directory from plugins/foundry-connect.
 //
 // The Claude plugin directory refuses an MCP server whose url holds a ${...}
-// variable, and every Foundry Connect install has its own hostname. So the
-// directory copy ships the same skills, commands and icon with no mcpServers
-// and no userConfig. Its README (written by hand, not synced) tells the user
-// to add their instance as a connector.
+// variable, and it also refuses a plugin that relies on a server it cannot
+// review (one the user adds by hand). So the directory copy declares one
+// fixed server, the public Foundry Connect instance, with no userConfig.
+// Other sites install plugins/foundry-connect, which asks for a hostname.
+// The directory copy keeps its icon at .claude-plugin/icon.png, where the
+// directory looks for it. Its README is written by hand, not synced.
 //
 //   node scripts/sync-directory.mjs           rewrite the copy
 //   node scripts/sync-directory.mjs --check   exit 1 if the copy is stale
@@ -18,7 +20,14 @@ const src = join(root, 'plugins/foundry-connect');
 const dst = join(root, 'plugins/foundry-connect-directory');
 
 // Copied as they are. README.md is the directory copy's own file.
-const SYNCED_DIRS = ['skills', 'commands', 'assets'];
+const SYNCED_DIRS = ['skills', 'commands'];
+
+// The icon moves from assets/icon.png to .claude-plugin/icon.png.
+const ICON_SRC = 'assets/icon.png';
+const ICON_DST = '.claude-plugin/icon.png';
+
+// The one server the directory copy talks to. A fixed url, so it can be reviewed.
+const DIRECTORY_MCP_URL = 'https://viafoundry.umassmed.edu/mcp';
 
 // The only file types the directory accepts from an unverified organization.
 const ALLOWED_FILE = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
@@ -27,14 +36,15 @@ const DIRECTORY_DESCRIPTION =
   'Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, ' +
   'share them back, author processes, build or extend pipelines, launch runs and apps, and answer ' +
   'questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and ' +
-  'foundry-kb skills and the /foundry-* commands. Connect your own Foundry Connect instance as an MCP ' +
-  'connector first, as the README describes.';
+  'foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
+  'viafoundry.umassmed.edu and signs in with OAuth in the browser.';
 
 function manifest() {
   const m = JSON.parse(readFileSync(join(src, '.claude-plugin/plugin.json'), 'utf8'));
   delete m.userConfig;
-  delete m.mcpServers;
+  m.mcpServers = { foundry: { type: 'http', url: DIRECTORY_MCP_URL } };
   m.description = DIRECTORY_DESCRIPTION;
+  m.icon = `./${ICON_DST}`;
   return JSON.stringify(m, null, 2) + '\n';
 }
 
@@ -63,6 +73,9 @@ if (process.argv.includes('--check')) {
   }
   const want = snapshot(src);
   const have = snapshot(dst);
+  const icon = join(dst, ICON_DST);
+  if (!existsSync(icon) || !readFileSync(icon).equals(readFileSync(join(src, ICON_SRC)))) problems.push(ICON_DST);
+  if (existsSync(join(dst, 'assets'))) problems.push('assets/ (the icon belongs in .claude-plugin/)');
   for (const [k, v] of want) if (!have.has(k) || !have.get(k).equals(v)) problems.push(k);
   for (const k of have.keys()) if (!want.has(k)) problems.push(`${k} (not in foundry-connect)`);
   if (!existsSync(join(dst, 'README.md'))) problems.push('README.md (missing)');
@@ -84,7 +97,9 @@ if (process.argv.includes('--check')) {
     rmSync(join(dst, d), { recursive: true, force: true });
     cpSync(join(src, d), join(dst, d), { recursive: true, filter: (p) => !p.endsWith('.DS_Store') });
   }
+  rmSync(join(dst, 'assets'), { recursive: true, force: true });
   mkdirSync(join(dst, '.claude-plugin'), { recursive: true });
+  cpSync(join(src, ICON_SRC), join(dst, ICON_DST));
   writeFileSync(join(dst, '.claude-plugin/plugin.json'), manifest());
   console.log('wrote plugins/foundry-connect-directory');
 }

@@ -8,28 +8,15 @@ conversation. Anything that writes or executes asks for your explicit yes first.
 
 ## Setup
 
-Every Foundry Connect installation has its own address, so this plugin ships no server
-configuration. Connect your instance once, then install the plugin.
+This plugin connects to the public Foundry Connect instance at `https://viafoundry.umassmed.edu`.
 
-1. Connect your Foundry Connect instance as an MCP connector named `foundry`. Use your instance's
-   hostname in place of `foundry.your-org.edu`.
+1. Install this plugin from the directory, then restart Claude Code if you use it.
+2. The first Foundry Connect tool call opens your browser to sign in (OAuth) with your
+   viafoundry.umassmed.edu account. Nothing needs to be copied or pasted.
+3. Ask "show my last 5 runs".
 
-   - **Claude Code:** run
-     `claude mcp add --transport http --scope user foundry https://foundry.your-org.edu/mcp`.
-     Claude Code connects from your computer, so an instance on your campus network or VPN works.
-   - **claude.ai, Claude Desktop and Cowork:** open Settings, then Connectors, choose Add custom
-     connector, and enter `https://foundry.your-org.edu/mcp`. These apps connect from Anthropic's
-     cloud, so the instance has to be reachable from the internet.
-
-   Your instance's Connect to Claude page shows the exact connector URL.
-
-2. Install this plugin from the directory, then restart Claude Code if you use it.
-3. The first Foundry Connect tool call opens your browser to sign in (OAuth). There is no token to
-   copy.
-4. Ask "show my last 5 runs".
-
-If you run Claude Code and want the server configured for you, install the `foundry-connect`
-plugin from the [plugin repository's marketplace](https://github.com/UMMS-Biocore/foundry-connect-plugin)
+If your organization runs its own Foundry Connect instance, install the `foundry-connect` plugin
+from the [plugin repository's marketplace](https://github.com/UMMS-Biocore/foundry-connect-plugin)
 instead. It asks for your hostname and builds the connector itself. Install one or the other, not
 both.
 
@@ -56,10 +43,10 @@ both.
 
 ## What this plugin runs and sends
 
-The plugin is skills and commands only. It declares no MCP server, runs nothing on your computer,
-and sends nothing anywhere itself. Every tool call goes through the `foundry` connector you added
-in step 1, to your own Foundry Connect instance and to nothing else. Sign in uses OAuth, and the
-Claude app you use stores the result. The plugin never reads credentials from your computer.
+The plugin is skills, commands and one MCP server declaration. It runs nothing on your computer.
+Every tool call goes to the `foundry` server at `https://viafoundry.umassmed.edu/mcp` and to
+nothing else. Sign in uses OAuth, and the Claude app you use stores the result. The plugin never
+reads credentials from your computer.
 
 ## Safety
 
