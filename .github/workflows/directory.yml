@@ -29,9 +29,10 @@ jobs:
           node-version: '22'
       - name: Directory copy matches foundry-connect
         run: node scripts/sync-directory.mjs --check
-      - name: Directory copy declares no MCP server and no tool grants
-        # the plugin directory refuses both from an organization that is not Verified
+      - name: Directory copy declares only the fixed server and no tool grants
+        # the directory reviews a fixed server url (our organization is Verified), never a ${...} one
         run: |
-          ! grep -rEn 'mcpServers|userConfig|\$\{' plugins/foundry-connect-directory/.claude-plugin
+          node -e "const m=require('./plugins/foundry-connect-directory/.claude-plugin/plugin.json'); const s=JSON.stringify(m.mcpServers); if (s!=='{\"foundry\":{\"type\":\"http\",\"url\":\"https://viafoundry.umassmed.edu/mcp\"}}') { console.error('unexpected mcpServers: '+s); process.exit(1) }"
+          ! grep -rEn 'userConfig|\$\{' plugins/foundry-connect-directory/.claude-plugin
           ! grep -rEn '^allowed-tools:' plugins/foundry-connect-directory
           ! find plugins/foundry-connect-directory -name '.mcp.json' | grep .
