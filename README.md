@@ -152,6 +152,56 @@ README tells the user to add their instance as a connector. It is not in this ma
 edit it by hand: change `plugins/foundry-connect` and run `node scripts/sync-directory.mjs`. The
 `directory` workflow fails when the copy is stale.
 
+## What the server's tools can do
+
+The `foundry` server has 127 tools. Most only read: they list and inspect runs, pipelines,
+processes, datasets, files and reports, and they change nothing. The tools below send, publish,
+delete, overwrite, spend or change access. Claude asks for your explicit yes before it calls any
+of them. Every one acts only with your Foundry Connect account and permissions.
+
+- **Delete.** `delete_metadata_field` deletes a metadata field. `delete_process_script_asset`
+  deletes a script file attached to a process. `workbench_delete` deletes a workbench and its
+  disk.
+- **Overwrite existing data.** `update_process` can replace a process's scripts and ports; ports
+  you leave out are deleted, and the change applies to everyone who uses the process.
+  `update_pipeline` edits a pipeline in place under every run that uses it.
+  `put_process_script_asset` writes or replaces a script file in a process. `update_run` and
+  `update_run_advanced_settings` overwrite a run's inputs, options and execution settings.
+  `update_metadata_field`, `update_metadata_record` and `update_metadata_records` overwrite
+  metadata, and `add_files_to_dataset` changes an existing dataset. These changes cannot be
+  undone automatically.
+- **Stop running work.** `terminate_run`, `app_terminate`, `workbench_terminate`,
+  `workbench_stop`, `hpc_app_stop` and `workspace_cancel` stop a running run, app, workbench or
+  job. Work in progress is lost.
+- **Publish.** `reserve_process_publication` and `publish_process_revision` publish a process
+  revision: the revision is committed to the git repository connected to that process and becomes
+  permanent, so it cannot be edited or published again. `capture_process_example` saves a run as
+  the revision's example, which that commit includes. `deprecate_process_revision` marks a
+  published revision as replaced.
+- **Change access.** `update_run` sets who can see a run: only you, a group you belong to, or
+  everyone on the instance. `create_collection` sets permission lists on a new metadata
+  collection. `connect_process_repository` and `connect_pipeline_repository` link a process or
+  pipeline to a git repository, optionally using a stored repository credential, and the link is
+  permanent once set. `import_process_from_repository` and `import_pipeline_from_repository`
+  fetch code from a git repository you name, optionally with a stored credential, and create
+  processes and pipelines from it.
+- **Send.** `upload_file` sends a file from the conversation to a report on your Foundry Connect
+  instance, and `make_sample_sheet` writes a sample sheet into a run.
+  `create_dataset_from_accessions` sends the public accession IDs you give it (GEO, SRA, ENA,
+  ArrayExpress) to ENA, NCBI and BioStudies to look them up. Publishing commits to the connected
+  git repository, as above. Nothing else leaves your instance, and no tool sends email or
+  messages.
+- **Use compute you may pay for.** `initiate_run`, `launch_app`, `hpc_app_launch`,
+  `app_execute`, `notebook_open`, `workbench_launch`, `workbench_start`, `workbench_extend`,
+  `workspace_run` and `workspace_create` start work or create space on your cluster or cloud
+  account, and `workbench_edit` can change a workbench's instance type and disk size. On a cloud
+  run environment this costs money, billed by your cloud provider to the account behind that
+  environment. No tool takes a payment.
+
+Tools that create new private items (`create_run`, `duplicate_run`, `create_process`,
+`duplicate_process`, `create_pipeline`, `create_project`, datasets and metadata records) also
+ask first, but share nothing and start no work.
+
 ## Safety
 
 Read and inspect actions (listing runs, downloading or loading files, fetching reports) run freely.

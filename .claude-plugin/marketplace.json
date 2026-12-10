@@ -10,7 +10,7 @@
     {
       "name": "foundry-connect",
       "source": "./plugins/foundry-connect",
-      "description": "Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access data, share results, author processes, build or extend pipelines, duplicate and execute runs and apps, and answer questions from a project knowledge base.",
+      "description": "Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access data, share results, author processes, build or extend pipelines, duplicate and execute runs and apps, and answer questions from a project knowledge base. Its server's tools can delete and overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who can see runs and collections, send accession IDs to public archives, and start cluster or cloud compute you may pay for. Claude asks before each one, and the README lists every such tool.",
       "category": "development",
       "homepage": "https://github.com/UMMS-Biocore/foundry-connect-plugin",
       "author": {
