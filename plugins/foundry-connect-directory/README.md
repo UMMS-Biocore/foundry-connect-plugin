@@ -10,14 +10,14 @@ conversation. Anything that writes or executes asks for your explicit yes first.
 
 This plugin connects to the public Foundry Connect instance at `https://viafoundry.umassmed.edu`.
 
-1. Install this plugin from the directory, then restart Claude Code if you use it.
+1. Add this plugin from the directory, then restart Claude Code if you use it.
 2. The first Foundry Connect tool call opens your browser to sign in (OAuth) with your
    viafoundry.umassmed.edu account. Nothing needs to be copied or pasted.
 3. Ask "show my last 5 runs".
 
-If your organization runs its own Foundry Connect instance, install the `foundry-connect` plugin
+If your organization runs its own Foundry Connect instance, add the `foundry-connect` plugin
 from the [plugin repository's marketplace](https://github.com/UMMS-Biocore/foundry-connect-plugin)
-instead. It asks for your hostname and builds the connector itself. Install one or the other, not
+instead. It asks for your hostname and builds the connector itself. Add one or the other, not
 both.
 
 ## Skills
@@ -46,7 +46,7 @@ both.
 The plugin is skills, commands and one MCP server declaration. It runs nothing on your computer.
 Every tool call goes to the `foundry` server at `https://viafoundry.umassmed.edu/mcp` and to
 nothing else. Sign in uses OAuth, and the Claude app you use stores the result. The plugin never
-reads credentials from your computer.
+reads passwords or keys from your computer.
 
 ## What the server's tools can do
 
@@ -77,9 +77,9 @@ of them. Every one acts only with your Foundry Connect account and permissions.
 - **Change access.** `update_run` sets who can see a run: only you, a group you belong to, or
   everyone on the instance. `create_collection` sets permission lists on a new metadata
   collection. `connect_process_repository` and `connect_pipeline_repository` link a process or
-  pipeline to a git repository, optionally using a stored repository credential, and the link is
+  pipeline to a git repository, optionally using a stored repository login, and the link is
   permanent once set. `import_process_from_repository` and `import_pipeline_from_repository`
-  fetch code from a git repository you name, optionally with a stored credential, and create
+  fetch code from a git repository you name, optionally with a stored repository login, and create
   processes and pipelines from it.
 - **Send.** `upload_file` sends a file from the conversation to a report on your Foundry Connect
   instance, and `make_sample_sheet` writes a sample sheet into a run.

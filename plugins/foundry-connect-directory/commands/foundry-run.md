@@ -7,5 +7,3 @@ Use the `foundry-pipelines` skill's `../skills/foundry-pipelines/references/exec
 the inputs, the run environment and the execution directory, preflight, then launch. If the user names
 an existing run to copy, follow path B. Confirm each write with a one-line summary before calling.
 Report the new run id and runUUID when it launches.
-
-$ARGUMENTS
