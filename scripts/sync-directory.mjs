@@ -64,7 +64,8 @@ const DIRECTORY_DESCRIPTION =
   'foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
   'viafoundry.umassmed.edu and signs in with OAuth in the browser. Its server\'s tools can delete and ' +
   'overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who ' +
-  'can see runs and collections, send accession IDs to public archives, and start cluster or cloud ' +
+  'can see runs, collections, records, canvases and processes, add menu groups, parameters and ' +
+  'metadata fields that every user sees, send accession IDs to public archives, and start cluster or cloud ' +
   'compute you may pay for. Claude asks before each one, and the README lists every such tool.';
 
 function manifest() {
