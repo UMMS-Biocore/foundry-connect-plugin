@@ -76,7 +76,10 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   published revision as replaced.
 - **Change access.** `update_run` sets who can see a run: only you, a group you belong to, or
   everyone on the instance. `create_collection` sets permission lists on a new metadata
-  collection. `connect_process_repository` and `connect_pipeline_repository` link a process or
+  collection, `create_metadata_record` can set who can see a new metadata record, and
+  `create_canvas` can set who can see a new canvas. `create_process_config` sets who can see and
+  edit the process it prepares, and creates any process parameter it needs that does not exist
+  yet. `connect_process_repository` and `connect_pipeline_repository` link a process or
   pipeline to a git repository, optionally using a stored repository login, and the link is
   permanent once set. `import_process_from_repository` and `import_pipeline_from_repository`
   fetch code from a git repository you name, optionally with a stored repository login, and create
@@ -94,9 +97,16 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   run environment this costs money, billed by your cloud provider to the account behind that
   environment. No tool takes a payment.
 
-Tools that create new private items (`create_run`, `duplicate_run`, `create_process`,
-`duplicate_process`, `create_pipeline`, `create_project`, datasets and metadata records) also
-ask first, but share nothing and start no work.
+- **Change what everyone sees.** `create_menu_group` adds a process menu group,
+  `create_process_parameter` adds a process parameter, and `create_metadata_field` adds a
+  metadata field. Each one is a shared definition that every user of the instance sees.
+
+Tools that create new items only you can see (`create_run`, `duplicate_run`, `create_process`,
+`duplicate_process`, `create_pipeline`, `create_project`, `create_vmeta_dataset`,
+`prepare_samples`, and `create_metadata_record` or `create_canvas` without permissions) also ask
+first, but share nothing and start no work. `compute_open`, `create_pipeline_config` and
+`workbench_applications` only read: they build a link, preview a pipeline, or list what you can
+launch.
 
 ## Safety
 
