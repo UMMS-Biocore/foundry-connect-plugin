@@ -121,16 +121,10 @@ if size > FIGURE_MAX:
     sys.exit("figure.png is over 384 KiB; lower the dpi or the figure size")
 ```
 
-The job command writes the script to a file and runs it, so it can copy itself:
-
-```bash
-set -e
-mkdir -p /workspace/kb-scripts
-cat > /workspace/kb-scripts/<submission_key>.py <<'PY'
-<the script>
-PY
-python3 /workspace/kb-scripts/<submission_key>.py '<submission_key>' '<visible path or download link>'
-```
+The job command saves the script as `/workspace/kb-scripts/<submission_key>.py` (creating the
+folder first) and runs that file with Python 3, so the script can copy itself. It passes two
+arguments, each in single quotes: the `submission_key`, then the visible path or download link.
+The command stops at the first step that fails.
 
 The script takes the `submission_key` and the source as its two arguments and reads nothing from
 the environment. Use the same `submission_key` in the command and in the `workspace_run` call. Keep the command
@@ -181,7 +175,7 @@ When `get_job_result` refuses, its `reason` says why:
 
 - `job_not_finished`: keep following `workspace_job_status`, then call it again.
 - `result_not_supported`: this job's result cannot be read through Foundry Connect. The usual
-  causes are a remote compute agent older than 0.10.0 on the run environment, a job that ran
+  causes are a Foundry Connect cluster component older than 0.10.0 on the run environment, a job that ran
   inside a session instead of as its own job, or a key that cannot name a folder. Tell the user
   the outputs are in the workspace under `outputs/<submission_key>/` and abstain on the numbers.
   Never fall back to values printed in stdout, a number you work out, or a local table.

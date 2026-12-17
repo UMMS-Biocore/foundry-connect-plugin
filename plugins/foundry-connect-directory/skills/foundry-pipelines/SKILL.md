@@ -12,8 +12,8 @@ Claude Desktop, GitHub Copilot CLI, and Codex.
 **If the `foundry` tools are not available**, the MCP server is not connected on this host. Do not
 try to work around it. Tell the user to check the connect guide for their surface in the
 [plugin repository](https://github.com/UMMS-Biocore/foundry-connect-plugin) under `connect/`, and
-note the two most common causes: the session was not restarted after installing, and on Copilot the
-`instance_host` environment variable is not set.
+note the two most common causes: the session was not restarted after adding the plugin, and on Copilot the
+instance hostname was not set.
 
 ## Safety model (always apply)
 - **Read/inspect tools are free** (list/get/download/load/report paths).

@@ -12,5 +12,3 @@ For how the run was configured, use `get_run_details(run_id)` — its default co
 right shape for this; only pass `verbose=True` if you actually need the raw editable config.
 
 Read-only — no confirmation needed.
-
-$ARGUMENTS

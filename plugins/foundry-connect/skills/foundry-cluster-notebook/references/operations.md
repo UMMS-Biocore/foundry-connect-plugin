@@ -40,7 +40,7 @@ runs the code twice. Never reuse an `op_id` for different code.
 `timeout_seconds` (1 to 3600, default 300) is how long the code may run before the adapter
 interrupts it.
 
-A 409 with reason `app_origin_not_isolated` means nothing ran: the installation does not serve
+A 409 with reason `app_origin_not_isolated` means nothing ran: this Foundry Connect site does not serve
 apps on their own origin yet. Tell the person an administrator must enable it. Do not retry.
 
 ## app_operation_status

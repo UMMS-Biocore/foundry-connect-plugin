@@ -12,7 +12,7 @@ that runs.
 
 Processes are authored through the Foundry Connect MCP tools (see the `foundry-pipelines` skill,
 `../foundry-pipelines/references/author.md`). The graph is built with the Foundry Connect MCP pipeline tools, on every
-host. They sign in through the connector in the browser, so nothing is installed on the user's
+host. They sign in through the connector in the browser, so nothing is added to the user's
 machine.
 
 ## The pipeline tools

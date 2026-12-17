@@ -11,7 +11,7 @@ output, then the next step only if the check passed), **offer this before asking
 session open between steps.** When no step needs a person's decision, the whole chain already
 works as **one** workspace job, and the user can close the laptop once it is submitted:
 
-1. Write one script that runs the steps in order under `set -e`, so the first failing step stops
+1. Write one script that runs the steps in order and exits on the first error, so the first failing step stops
    the job. A gate step ends with `exit 1` when its check fails, so later steps never run on bad
    output.
 2. Submit it with one `workspace_run`: `cpus` and `memory_mb` are those of the largest step, and

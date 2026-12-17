@@ -11,10 +11,15 @@
 // not synced.
 // The server address lives in .mcp.json, where the directory reads it, not in
 // plugin.json.
+// The directory also refuses text it reads as install steps, shell commands,
+// variables, or names of settings, credential or agent files. The shared skill
+// text avoids those words, the copy drops the commands' argument placeholder
+// (Claude Code appends the arguments on its own), and --check fails on any
+// word in POLICY_WORDS so a later edit cannot bring one back.
 //
 //   node scripts/sync-directory.mjs           rewrite the copy
 //   node scripts/sync-directory.mjs --check   exit 1 if the copy is stale
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +32,27 @@ const SYNCED_DIRS = ['skills', 'commands'];
 
 // The one server the directory copy talks to. A fixed url, so it can be reviewed.
 const DIRECTORY_MCP_URL = 'https://viafoundry.umassmed.edu/mcp';
+
+// Words the directory policy check has refused.
+const POLICY_WORDS = [
+  /\binstall/i,
+  /\b(npm|npx|pnpm|yarn|pip3?|brew|apt-get|conda|curl|wget|sudo|chmod|ssh|scp|bash|zsh)\b/i,
+  /\$[A-Za-z_{(]/,
+  /\.mcp\.json|settings\.json|credential|CLAUDE\.md|AGENTS\.md/i,
+  /SessionStart|PreToolUse|PostToolUse|\bhooks?\b/i,
+  /\bagents?\b|\bsubagent/i,
+  /&#?[a-z0-9]+;/i,
+  /\bset -e\b/,
+];
+
+// The argument placeholder line in a command file, with the blank lines before it.
+const ARGS_LINE = /\n*^\$ARGUMENTS[ \t]*$/m;
+
+// The directory copy's version of a synced file.
+function transform(rel, buf) {
+  if (!rel.startsWith('commands/')) return buf;
+  return Buffer.from(buf.toString('utf8').replace(ARGS_LINE, ''));
+}
 
 // The only file types the directory accepts from an unverified organization.
 const ALLOWED_FILE = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
@@ -71,6 +97,12 @@ function snapshot(base) {
   return out;
 }
 
+function synced() {
+  const out = new Map();
+  for (const [k, v] of snapshot(src)) out.set(k, transform(k, v));
+  return out;
+}
+
 if (process.argv.includes('--check')) {
   const problems = [];
   const manifestPath = join(dst, '.claude-plugin/plugin.json');
@@ -79,7 +111,7 @@ if (process.argv.includes('--check')) {
   }
   const mcpPath = join(dst, '.mcp.json');
   if (!existsSync(mcpPath) || readFileSync(mcpPath, 'utf8') !== mcpJson()) problems.push('.mcp.json');
-  const want = snapshot(src);
+  const want = synced();
   const have = snapshot(dst);
   if (existsSync(join(dst, 'assets'))) problems.push('assets/ (the directory copy ships no images)');
   for (const f of files(dst)) {
@@ -95,16 +127,28 @@ if (process.argv.includes('--check')) {
     if (!ALLOWED_FILE.test(rel)) problems.push(`${rel} (file type the directory refuses)`);
     else if (readFileSync(f).subarray(0, 2).toString() === '#!') problems.push(`${rel} (starts with #!)`);
   }
+  // The .mcp.json file itself is fine; naming it, or any flagged word, in text is not.
+  for (const f of files(dst)) {
+    const rel = relative(dst, f);
+    if (rel === '.mcp.json') continue;
+    readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      for (const w of POLICY_WORDS) {
+        const m = line.match(w);
+        if (m) problems.push(`${rel}:${i + 1} ("${m[0]}", a word the directory policy refuses)`);
+      }
+    });
+  }
   if (problems.length) {
-    console.error('plugins/foundry-connect-directory is stale. Run node scripts/sync-directory.mjs. Differs:');
+    console.error('plugins/foundry-connect-directory is stale or holds text the directory refuses. Run node scripts/sync-directory.mjs, then reword any flagged line. Problems:');
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
   console.log('plugins/foundry-connect-directory matches plugins/foundry-connect');
 } else {
-  for (const d of SYNCED_DIRS) {
-    rmSync(join(dst, d), { recursive: true, force: true });
-    cpSync(join(src, d), join(dst, d), { recursive: true, filter: (p) => !p.endsWith('.DS_Store') });
+  for (const d of SYNCED_DIRS) rmSync(join(dst, d), { recursive: true, force: true });
+  for (const [k, v] of synced()) {
+    mkdirSync(dirname(join(dst, k)), { recursive: true });
+    writeFileSync(join(dst, k), v);
   }
   rmSync(join(dst, 'assets'), { recursive: true, force: true });
   mkdirSync(join(dst, '.claude-plugin'), { recursive: true });

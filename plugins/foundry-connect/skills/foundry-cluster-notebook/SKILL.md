@@ -59,10 +59,10 @@ that commit. The Foundry Connect transport and the safety rules below are our ow
    `execute` (for example by importing `marimo._code_mode`): only the cell operations carry the
    conflict check that protects the person's edits.
 3. Output is capped per call and marked `truncated`. Print summaries (`df.shape`,
-   `df.head()`, counts), not whole tables, and never print credentials.
-4. When the launch has a persistent package library, `pip install` goes there and survives
-   restarts. Say what you are installing before you do it. The library is added to a kernel the
-   first time you send it any operation, so if the person reports that an installed package does
+   `df.head()`, counts), not whole tables, and never print passwords or keys.
+4. When the launch has a persistent package library, a package you add goes there and survives
+   restarts. Say what you are adding before you do it. The library is added to a kernel the
+   first time you send it any operation, so if the person reports that an added package does
    not import in a session they opened on their own, send one `app_execute` call (for example
    `op="cells"`) and ask them to try again.
 5. Public names in marimo have one owning cell. If a cell fails with multiply defined names,
