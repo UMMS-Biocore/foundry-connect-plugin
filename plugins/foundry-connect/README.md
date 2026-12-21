@@ -37,7 +37,12 @@ this repository.
   creates the processes a step needs, builds and type checks the graph with the MCP pipeline
   tools, creates the pipeline, and starts a first test run.
 
-- **foundry-kb**: answers a question about a project from a local clone of its knowledge base.
+- **foundry-lab-skills**: finds the skills your lab keeps in Cortex on Foundry Connect, reads the
+  ones that fit the task and applies them, naming the version it used. It reads them live from the
+  server, only those your account can read, and shows a skill's history on request. A lab skill
+  never replaces your yes.
+- **foundry-kb**: answers a question about a project or study from its knowledge base, in a
+  local clone or through the server, and can save a note to it after your yes.
   It reads the brief, searches the raw sources and claims, gets every number and plot from a
   workspace job with a provenance block, and answers in labelled blocks with citations, or
   abstains when the evidence is missing.
@@ -71,7 +76,7 @@ surfaces connect Foundry Connect as a separate MCP connector; see the `connect/`
 
 ## What the server's tools can do
 
-The `foundry` server has 127 tools. Most only read: they list and inspect runs, pipelines,
+Most of the `foundry` server's tools only read: they list and inspect runs, pipelines, lab skills,
 processes, datasets, files and reports, and they change nothing. The tools below send, publish,
 delete, overwrite, spend or change access. Claude asks for your explicit yes before it calls any
 of them. Every one acts only with your Foundry Connect account and permissions.
@@ -120,6 +125,9 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   run environment this costs money, billed by your cloud provider to the account behind that
   environment. No tool takes a payment.
 
+- **Add to a shared knowledge base.** `save_knowledge_note` saves a note, or a new version of one, in
+  a knowledge base you can write to. Everyone who can open that knowledge base can read it. Older
+  versions are kept.
 - **Change what everyone sees.** `create_menu_group` adds a process menu group,
   `create_process_parameter` adds a process parameter, and `create_metadata_field` adds a
   metadata field. Each one is a shared definition that every user of the instance sees.

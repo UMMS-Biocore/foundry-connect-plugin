@@ -31,11 +31,18 @@ pipelines under `/api/v1/pipeline/`, and `create_vmeta_dataset`/`add_files_to_da
 | `duplicate_run(run_id, project_id, pipeline_id)` | **Write: confirm** | Path B. Clones the source run. Returns the new run's id as **`duplicatedRunId`**. |
 | `create_vmeta_dataset(name)` | **Write: confirm** | Only if new data needs a fresh dataset. `name` must be non-empty and unique in the project. Returns the dataset's `_id`. |
 | `add_files_to_dataset(dataset_id, file_data)` | **Write: confirm** | Only if new data needs a fresh dataset. `file_data` needs `canvasId` and `file` (e.g. `{"name": ..., "path": ...}`). One call per file, each confirmed separately. |
+| `prepare_samples(name, files)` | **Write: confirm** | Builds a sample dataset from fastq paths in one call and pairs R1 with R2. Prefer it to the two tools above. Returns `vmetaCollectionId`, the value for the run's sample input. Report any read whose mate is missing. |
+| `create_dataset_from_accessions(name, accessions, dry_run)` | **Write: confirm** | Builds a sample dataset from public accessions (GEO, SRA, ENA, ArrayExpress). It sends those ids to the public archives, so say so when you ask, including for `dry_run=True`. Show its warnings and `unresolved` list, and set the run's `mate` input to the `mate` it returns. |
+| `make_sample_sheet(run_id, groups, comparisons)` | **Write: confirm** | Writes the design sheets for a differential expression run and returns the paths for its `groups_file` and `compare_file` inputs. It replaces the sheets it wrote into that run before. Show the groups and comparisons first. |
 | `update_run(run_id, inputs=None, process_options=None, permission, group_id=None, run_environment_id=None, launch_directory=None, publish_dir=None, name=None)` | **Write: confirm** | Saves the run before launch. Sends only the fields you give. See Gotchas: this is the step most likely to be rejected by validation. |
+| `diff_run_defaults(run_id)` | Read | Only what the saved run changes from the pipeline defaults. Show it before launch. |
+| `get_run_advanced_settings(run_id)` | Read | The run's container and its queue, memory, CPU and time settings. |
+| `update_run_advanced_settings(run_id, confirm_update, ...)` | **Write: confirm** | Changes those settings, only before launch. Show current and new values first. Pass only what changes. |
 | `preflight_run(run_id)` | Read | Checks the run before launch: run environment and execution directory set, no empty inputs, sample sheet and dataset consistent. Fix every `fail` before launching. |
 | `initiate_run(run_id, run_type="newrun")` | **Execute: confirm** | Starts compute. `run_type` is `newrun` (fresh), `resumerun` (Nextflow `-resume`), or `rerun` (new attempt, same params). Returns `status`, `runUUID`, `localRunDir`. The point of no return: confirm explicitly, separately from `update_run`. |
 | `get_run(run_id)` / `watch_run(run_id)` | Read | Poll after `initiate_run`. `status_display` reads "Running", "Completed", "Failed". |
 | `get_run_log(run_id, attempt_id=None)` | Read | **Use this when a run failed.** Returns the tail of the most relevant log plus a summary. |
+| `terminate_run(run_id, confirm_terminate)` | **Stops work: confirm** | Kills the run's jobs; it cannot be undone. Call `get_run` first and show the name, status and where it runs. If the server refuses because the job is still stopping, report that and do not call it stopped. |
 
 ## Gotchas (exact rules: validation fails without these)
 
@@ -87,11 +94,13 @@ pipelines under `/api/v1/pipeline/`, and `create_vmeta_dataset`/`add_files_to_da
    `update_run(run_id, inputs=[...], run_environment_id=<id>, launch_directory="<path>",
    permission=<from form>, group_id=<only if 15>)`.
 6. **Preflight.** `preflight_run(run_id)` (read). Fix every `fail` with another confirmed
-   `update_run`.
+   `update_run`. Then show `diff_run_defaults(run_id)`, so the user sees what differs from the
+   pipeline's defaults.
 7. **Launch.** Confirm: *"I'll launch run `<run_id>` now, this starts compute, proceed?"* then
    `initiate_run(run_id, run_type="newrun")`. Note `runUUID`, `localRunDir`.
 8. **Monitor.** `get_run(run_id)` or `watch_run(run_id)` until it resolves. If it failed, call
-   `get_run_log(run_id)` and report the actual error. Never retry `initiate_run` on your own: a
+   `get_run_log(run_id)` and report the actual error. If it completed, `summarize_results(run_id)`
+   says what it found. Never retry `initiate_run` on your own: a
    retry is a new execute and needs its own confirmation.
 
 ### B. Copy an existing run

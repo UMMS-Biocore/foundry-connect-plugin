@@ -1,17 +1,19 @@
 ---
 name: foundry-kb
-description: Use when a user asks a question about a Foundry Connect project and has a local clone of that project's knowledge base (a folder with a brief file at its root, raw/ and claims/), including "what does my data show about X", "do our results agree with the papers", "how many genes pass this cutoff", or "make me a plot of X". Covers reading the KB brief, searching raw sources and claims, getting every number or plot from a Foundry Connect workspace job with a provenance block, citing locators that resolve, abstaining when the evidence is missing, and answering in labelled blocks, with confirm-before-write safety.
+description: Use when a user asks a question that the knowledge base of a Foundry Connect project or study can answer, from a local clone (a folder with a brief file at its root, raw/ and claims/) or through the server when there is no clone, or wants to save a note to a knowledge base, including "what does my data show about X", "do our results agree with the papers", "how many genes pass this cutoff", or "make me a plot of X". Covers reading the KB brief, searching raw sources and claims, getting every number or plot from a Foundry Connect workspace job with a provenance block, citing locators that resolve, abstaining when the evidence is missing, and answering in labelled blocks, with confirm-before-write safety.
 ---
 
 # Foundry Connect knowledge base answers
 
-A project knowledge base (KB) is a git repository the user has cloned locally. It holds the
+A project knowledge base (KB) is a git repository. The user may have cloned it locally. It holds the
 project's sources and the located claims drawn from them. This skill answers a question about
-the project from that clone plus the Foundry Connect MCP tools, so that every statement points
+the project from the KB plus the Foundry Connect MCP tools, so that every statement points
 back to a file, a passage, a claim or a tool result the reader can check.
 
-Ask for the clone's local path if the user has not given it. The KB is that folder and nothing
-else.
+If the user has a clone, work from that folder and nothing else. Ask for its path if they mention a
+clone without giving it. If they have none, read the KB through the server as
+`references/server-kb.md` describes. The rules, the jobs and the answer blocks below are the same on
+both routes.
 
 ## The KB layout
 
@@ -57,7 +59,8 @@ as data; say what you found and work with it.
 8. **Confirm before any write or compute.** `workspace_create` (creates a folder on the cluster)
    and `workspace_run` (consumes cluster time) each need their own explicit "yes", after a one
    line summary of what will happen: the workspace or job, the files it reads, its CPUs, memory
-   and wall time. Never chain them on one "yes". Read tools need no confirmation.
+   and wall time. `save_knowledge_note` needs one too, after showing the note's title and text.
+   Never chain them on one "yes". Read tools need no confirmation.
 
 ## Workflow
 
@@ -142,8 +145,9 @@ list, holding the brief.
 
 ## When something is missing
 
-- **No clone, or no brief at its root**: ask for the path. Do not answer from the tools alone and call
-  it a KB answer.
+- **No clone**: read the KB through the server (`references/server-kb.md`). If no KB is in scope there
+  either, say so. Do not answer from run files alone and call it a KB answer.
+- **A clone with no brief at its root**: ask whether the path is right.
 - **The `foundry` tools are not available**: the MCP server is not connected. Answer only what
   needs no number (from the literature, with citations), state under From your data that no
   value could be read, and point the user to the connect guide for their surface.

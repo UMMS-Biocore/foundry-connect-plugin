@@ -59,13 +59,13 @@ const ALLOWED_FILE = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 
 const DIRECTORY_DESCRIPTION =
   'Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, ' +
-  'share them back, author processes, build or extend pipelines, launch runs and apps, and answer ' +
-  'questions from a project knowledge base. Includes the foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook and ' +
-  'foundry-kb skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
+  'share them back, author processes, build or extend pipelines, launch runs and apps, answer ' +
+  'questions from a project knowledge base, and follow the skills your lab keeps in Cortex. Includes the ' +
+  'foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook, foundry-kb and foundry-lab-skills skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
   'viafoundry.umassmed.edu and signs in with OAuth in the browser. Its server\'s tools can delete and ' +
   'overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who ' +
   'can see runs, collections, records, canvases and processes, add menu groups, parameters and ' +
-  'metadata fields that every user sees, send accession IDs to public archives, and start cluster or cloud ' +
+  'metadata fields that every user sees, save notes to shared knowledge bases, send accession IDs to public archives, and start cluster or cloud ' +
   'compute you may pay for. Claude asks before each one, and the README lists every such tool.';
 
 function manifest() {
