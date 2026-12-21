@@ -14,6 +14,10 @@ the ID you got back from `list_runs` / `get_run`.
 | `get_run(run_id, run_name, include_reports)` | Get one run by ID, or by name with fuzzy matching if no exact match exists. Includes a plain-language `status_display` ("Running"/"Completed"/"Failed"). Pass `include_reports=True` to also get its associated reports. |
 | `get_run_log(run_id, attempt_id)` | **The tool to reach for when a run failed.** Returns the tail of the most relevant execution log (`.command.err`/Nextflow) plus a plain-language summary — this is how you answer "why did it fail?". If logs haven't synced yet on a cluster run, it says so; try again shortly. |
 | `get_run_details(run_id, verbose=False)` | Default: a compact plain-language summary of the run's configuration (pipeline, samples, key settings) — good for "how was this run set up?". Pass **`verbose=True`** for the full execution shape (`inputs[]`, `processOptions{}`, `permission`, `groupId`, `mainPipeline`, `project`), which is what an execute-flow needs (see `execute.md`). Read-only either way. |
+| `get_project(project_id)` | One project: its runs, studies and knowledge bases. Works for a project shared with the user, which `list_projects` does not show. |
+| `summarize_results(run_id)` | **Start here when a run has finished.** What it found: differentially expressed genes per comparison, the strongest changes, and an alignment and QC verdict. Reads only the small result tables. |
+| `list_results(run_id)` | Outputs grouped by what they are (differential expression, quality control, quantification, alignments), each with the exact `file_path` for `load_file` or `download_file`. |
+| `list_published_outputs(run_id, attempt_id)` | The folder on the cluster or object store where each output was published. Use it for large files such as BAMs. `truncated` means some were left out. |
 | `list_processes(report_id)` | List the unique process (pipeline step) names that produced output in this run. |
 | `list_files(report_id, process_name)` | List files in the run, optionally filtered to one process/step. When no step has that name it lists the top level results folder of that name instead, and if neither matches the error names the steps and folders you can use. Returns paths, sizes, extensions. |
 | `get_report_dirs(report_id)` | List the directories in a report where files could be uploaded (used later by `share-back.md`'s `upload_file`). |
@@ -30,6 +34,10 @@ the ID you got back from `list_runs` / `get_run`.
 **"Load the MultiQC summary from run 12345"**
 → `get_all_report_paths(report_id="12345")` (or `list_files(report_id="12345")`) to find the
 MultiQC file's path → `load_file(report_id="12345", file_path="<path found above>")`.
+
+**"What did run 12345 find?"**
+→ `summarize_results(run_id="12345")`, then `list_results(run_id="12345")` if the user wants the
+files behind it. Name the files the numbers came from.
 
 ## Where to go next
 
