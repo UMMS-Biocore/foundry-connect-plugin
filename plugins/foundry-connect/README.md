@@ -85,8 +85,10 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   `put_process_script_asset` writes or replaces a script file in a process. `update_run` and
   `update_run_advanced_settings` overwrite a run's inputs, options and execution settings.
   `update_metadata_field`, `update_metadata_record` and `update_metadata_records` overwrite
-  metadata, and `add_files_to_dataset` changes an existing dataset. These changes cannot be
-  undone automatically.
+  metadata. `make_sample_sheet` replaces the sample sheets it wrote into the same run before.
+  `connect_process_repository` and `connect_pipeline_repository`, called again on a process or
+  pipeline that is already connected, replace the saved branch and the stored repository login.
+  These changes cannot be undone automatically.
 - **Stop running work.** `terminate_run`, `app_terminate`, `workbench_terminate`,
   `workbench_stop`, `hpc_app_stop` and `workspace_cancel` stop a running run, app, workbench or
   job. Work in progress is lost.
@@ -125,7 +127,8 @@ of them. Every one acts only with your Foundry Connect account and permissions.
 Tools that create new items only you can see (`create_run`, `duplicate_run`, `create_process`,
 `duplicate_process`, `create_pipeline`, `create_project`, `create_vmeta_dataset`,
 `prepare_samples`, and `create_metadata_record` or `create_canvas` without permissions) also ask
-first, but share nothing and start no work. `compute_open`, `create_pipeline_config` and
+first, but share nothing and start no work. `add_files_to_dataset` also asks first: it adds a
+file to an existing dataset and overwrites nothing. `compute_open`, `create_pipeline_config` and
 `workbench_applications` only read: they build a link, preview a pipeline, or list what you can
 launch.
 
