@@ -171,7 +171,8 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   metadata. `make_sample_sheet` replaces the sample sheets it wrote into the same run before.
   `connect_process_repository` and `connect_pipeline_repository`, called again on a process or
   pipeline that is already connected, replace the saved branch and the stored repository login.
-  These changes cannot be undone automatically.
+  `upload_file` replaces a file of the same name in the report folder you choose, without a warning
+  from the server. These changes cannot be undone automatically.
 - **Stop running work.** `terminate_run`, `app_terminate`, `workbench_terminate`,
   `workbench_stop`, `hpc_app_stop` and `workspace_cancel` stop a running run, app, workbench or
   job. Work in progress is lost.
