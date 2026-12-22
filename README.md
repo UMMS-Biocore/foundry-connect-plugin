@@ -33,7 +33,7 @@ claude plugin install foundry-connect@foundry-connect --config instance_host=fou
 | --- | --- | --- | --- | --- |
 | Anthropic | Claude Code (CLI) | plugin, from this marketplace | [`claude-code.md`](connect/claude-code.md) | supported |
 | Anthropic | Claude Code in VS Code | same plugin (needs the VS Code extension at v2.1.203 or later for remote MCP) | [`claude-code.md`](connect/claude-code.md) | supported |
-| Anthropic | claude.ai and Claude for Science | MCP custom connector | [`claude-ai.md`](connect/claude-ai.md) | supported |
+| Anthropic | claude.ai | plugin from the directory (public instance) or this marketplace, or an MCP custom connector for any instance | [`claude-ai.md`](connect/claude-ai.md) | supported |
 | Anthropic | Claude Desktop | MCP connector, or a `.mcpb` bundle if your instance provides one | [`claude-desktop.md`](connect/claude-desktop.md) | supported |
 | GitHub | Copilot CLI | same plugin, plus `instance_host` as an environment variable | [`copilot-cli.md`](connect/copilot-cli.md) | supported |
 | GitHub | Copilot in VS Code | same plugin, with a manual `mcp.json` entry as the fallback | [`copilot-vscode.md`](connect/copilot-vscode.md) | **not yet verified** |
@@ -54,7 +54,7 @@ token to create or paste.
 | Surface | When the browser sign-in happens |
 | --- | --- |
 | Claude Code, CLI and VS Code | first Foundry Connect tool call |
-| claude.ai, Claude for Science, Claude Desktop | when you click **Connect** on the connector |
+| claude.ai and Claude Desktop | when you add the plugin or connector, or click **Connect** on it |
 | Copilot CLI and Copilot in VS Code | first Foundry Connect tool call, in an interactive session |
 | Codex CLI and Codex IDE extension | during `codex mcp add` itself; `codex mcp login` only to sign in again |
 
@@ -113,7 +113,7 @@ Connect as an MCP connector rather than as a plugin.
 **Anthropic**
 
 - [`connect/claude-code.md`](connect/claude-code.md), Claude Code CLI and VS Code
-- [`connect/claude-ai.md`](connect/claude-ai.md), claude.ai and Claude for Science
+- [`connect/claude-ai.md`](connect/claude-ai.md), claude.ai
 - [`connect/claude-desktop.md`](connect/claude-desktop.md), Claude Desktop
 
 **GitHub Copilot**
