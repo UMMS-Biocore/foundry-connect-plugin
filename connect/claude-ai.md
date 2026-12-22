@@ -1,66 +1,58 @@
-# Connect: claude.ai
+# Connect: claude.ai and the Claude app
 
-claude.ai lists plugins and connectors in one place: **Plugins** in the left sidebar. Your custom
-connectors and plugins both show under **Your plugins**. There are three ways to add Foundry Connect.
-
-| Route | Use it when |
-| --- | --- |
-| 1. Plugin directory | You use the public Foundry Connect instance (viafoundry.umassmed.edu). |
-| 2. This marketplace | You want the same plugin Claude Code uses. |
-| 3. Custom connector | You use your own Foundry Connect installation. Works for any instance. |
+claude.ai in a browser and the Claude desktop app share one account. Add Foundry Connect once and
+it works in both. Everything lives under **Plugins** in the left sidebar.
 
 Full walkthrough with screenshots:
-[Foundry Connect docs, claude.ai](https://viafoundry.umassmed.edu/docs/developer-guides/using-viafoundry-with-claude/claude-for-science/).
+[Foundry Connect docs, claude.ai and the Claude app](https://viafoundry.umassmed.edu/docs/developer-guides/using-viafoundry-with-claude/claude-ai/).
 
-## Route 1: the plugin directory
+## 1. Add Foundry Connect
 
-1. Open **Plugins** in the left sidebar.
-2. Search for "Foundry Connect" and open it.
-3. Click **Add**. If you are not connected yet, sign in to Foundry Connect in the window that opens,
-   choose **Read only** or **Read and change**, and click **Approve**.
+| You sign in to | Use |
+| --- | --- |
+| viafoundry.umassmed.edu | **Option A**, the plugin directory |
+| Any other Foundry Connect installation | **Option B**, a custom connector |
 
-The directory listing can only send data to viafoundry.umassmed.edu. For any other installation,
-use route 3.
+**Option A: the plugin directory.** Open **Plugins**, search for **Foundry Connect**, open it and
+click **Add**. If a sign-in window opens, sign in, choose **Read only** or **Read and change**, and
+click **Approve**. The directory listing only works with viafoundry.umassmed.edu.
 
-## Route 2: this marketplace
+**Option B: a custom connector.**
 
-1. Open **Plugins**, then **Add**, then **Add marketplace**, then **Add from a repository**.
-2. Type `UMMS-Biocore/foundry-connect-plugin`, leave **Sync automatically** on, and click **Sync**.
-3. Under **From your marketplaces**, click **Add Foundry Connect**.
+1. Open **Plugins**, click **Add**, then **Add custom connector**.
+2. Enter `https://<your-instance>/mcp` and click **Continue**. Your exact URL is in Foundry Connect
+   under **Settings › Integrations › AI assistants**.
+3. Change **Name** to `Foundry Connect`, leave the sign-in settings as they are, and click **Add**.
+4. Sign in to Foundry Connect in the window that opens and click **Approve**. The connector shows
+   **Connected**.
 
-For an installation other than viafoundry.umassmed.edu, the reliable route is the custom connector
-(route 3).
+On a Team or Enterprise plan, an organization owner adds the custom connector once for everyone
+(for an owner, **Add custom connector** opens **Organization settings › Connectors**). Members then
+find Foundry Connect under **Plugins** and sign in with their own account.
 
-## Route 3: a custom connector (any installation)
+## 2. Let Claude open your report files
 
-1. Open **Plugins**, then **Add**, then **Add custom connector**.
-2. Enter the **Server URL** `https://<your-instance>/mcp` and click **Continue**.
-3. Change **Name** to `Foundry Connect`. Leave **Sign-in method** on **OAuth** and **OAuth client**
-   on **Automatic registration (DCR)**. Click **Add**.
-4. Sign in to Foundry Connect in the window that opens, choose the access level, and click
-   **Approve**. The connector page then shows **Connected**. There is nothing to copy or paste.
+Open **Settings › Capabilities**. Under **Code execution and file creation**, set network egress to
+**Package managers and specific domains** and add your Foundry Connect host name under
+**Additional allowed domains**. Start a new chat. Without this, Claude can read your runs but
+cannot download a file to analyze it.
 
-claude.ai refuses a second connector with the same URL. To reconnect, remove the old one first
-(its **...** menu, **Remove**).
-
-## Turn it on in a chat
+## 3. Turn it on in a chat
 
 Click **+** at the lower left of the chat box, choose **Connectors**, and switch **Foundry Connect**
 on. Then ask things like "show my last 5 runs".
 
-## Find your URL in Foundry Connect
+## If something goes wrong
 
-In Foundry Connect, open **Settings › Integrations › AI assistants**. It shows the connector URL for
-your instance and your active connections, which you can revoke one at a time.
+- **"You already have a connector with this URL."** Use the one you have, or remove it (its
+  **...** menu, **Remove**) and add it again.
+- **The sign-in never finishes.** Create an MCP token in Foundry Connect (it starts with
+  `via_mcp_`). In the custom connector dialog, change **Sign-in method** to the API key option,
+  set **Send as** to the Authorization bearer option, and paste the token.
+- **Another way to add the plugin:** **Plugins**, **Add**, **Add marketplace**, **Add from a
+  repository**, type `UMMS-Biocore/foundry-connect-plugin`, click **Sync**, then add Foundry Connect
+  from **From your marketplaces**.
 
-## Token fallback (no OAuth)
-
-If your Foundry Connect instance predates the OAuth build, create a Personal Access Token in Foundry
-Connect (it starts with `via_mcp_`). In the custom connector dialog, change **Sign-in method** to the
-API key option, set **Send as** to **Authorization: Bearer**, and paste the token.
-
-## Moving from the Claude Science app
-
-The standalone Claude Science app has ended. If you set up Foundry Connect there, add it again in
-claude.ai with one of the routes above. For moving old app work, see the
+The standalone Claude Science app has closed and Claude Science now lives inside Claude. If you
+used Foundry Connect there, add it again with the steps above. To move old app work, see the
 [Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq).

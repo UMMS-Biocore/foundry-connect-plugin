@@ -24,7 +24,7 @@ yes first.
    browser to sign in (OAuth). There is no token to copy.
 4. Ask "show my last 5 runs".
 
-Other assistants (Copilot CLI, Codex, claude.ai, Claude Desktop) have their own guides in the
+Other assistants (Copilot CLI, Codex, claude.ai and the Claude app) have their own guides in the
 [`connect/`](https://github.com/UMMS-Biocore/foundry-connect-plugin/tree/main/connect) folder of
 this repository.
 
