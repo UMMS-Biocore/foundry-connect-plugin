@@ -6,8 +6,8 @@ description: Use when a user wants to work with Foundry Connect to explore or in
 # Foundry Connect pipelines
 
 Drive the Foundry Connect lifecycle through the `foundry` MCP server's tools. All actions are MCP
-tool calls, so this works on every supported host: Claude Code, claude.ai and Claude for Science,
-Claude Desktop, GitHub Copilot CLI, and Codex.
+tool calls, so this works on every supported host: Claude Code, claude.ai, the Claude desktop app,
+GitHub Copilot CLI, and Codex.
 
 **If the `foundry` tools are not available**, the MCP server is not connected on this host. Do not
 try to work around it. Tell the user to check the connect guide for their surface in the

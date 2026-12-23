@@ -62,11 +62,9 @@ copilot plugin install foundry-connect@foundry-connect
 echo 'export instance_host=HOST' >> ~/.zshrc   # or ~/.bashrc
 ```
 
-**claude.ai** (no terminal): open **Plugins**, then **Add**, then **Add custom connector**, enter
+**claude.ai or the Claude app** (no terminal): open **Plugins**, then **Add**, then **Add custom connector**, enter
 `https://HOST/mcp`, and click **Add**. On the public instance you can instead add Foundry Connect
 from the plugin directory. Details: [`connect/claude-ai.md`](connect/claude-ai.md).
-
-**Claude Desktop** (no terminal): see [`connect/claude-desktop.md`](connect/claude-desktop.md).
 
 ## 3. Sign in and restart
 
