@@ -34,7 +34,7 @@ This installs, in one step:
   before-write built in)
 - the `foundry-pipeline-dev` skill (build, copy or extend a pipeline graph from a JSON spec)
 - the `foundry-kb` skill (answer questions about a project from its knowledge base, with cited numbers and plots)
-- the `foundry-lab-skills` skill (find and follow the skills your lab keeps in Cortex)
+- the `foundry-lab-skills` skill (find a skill your lab keeps in Cortex, read it in full, and save it only after your yes)
 - the `/foundry-run`, `/foundry-status`, `/foundry-results` slash commands
 - the `foundry` remote MCP server pointed at your instance
 

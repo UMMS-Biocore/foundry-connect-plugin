@@ -60,7 +60,7 @@ const ALLOWED_FILE = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 const DIRECTORY_DESCRIPTION =
   'Run the Foundry Connect pipeline lifecycle from Claude: explore runs, access and analyze results, ' +
   'share them back, author processes, build or extend pipelines, launch runs and apps, answer ' +
-  'questions from a project knowledge base, and follow the skills your lab keeps in Cortex. Includes the ' +
+  'questions from a project knowledge base, and review the skills your lab keeps in Cortex and save the ones you approve. Includes the ' +
   'foundry-pipelines, foundry-pipeline-dev, foundry-cluster-notebook, foundry-kb and foundry-lab-skills skills and the /foundry-* commands. Connects to the public Foundry Connect instance at ' +
   'viafoundry.umassmed.edu and signs in with OAuth in the browser. Its server\'s tools can delete and ' +
   'overwrite processes, pipelines, scripts and metadata, publish process revisions to git, change who ' +

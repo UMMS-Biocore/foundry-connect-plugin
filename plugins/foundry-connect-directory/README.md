@@ -28,10 +28,10 @@ both.
 - **foundry-pipeline-dev**: builds, extends, copies or rewires a pipeline. It designs the graph,
   creates the processes a step needs, builds and type checks the graph with the MCP pipeline
   tools, creates the pipeline, and starts a first test run.
-- **foundry-lab-skills**: finds the skills your lab keeps in Cortex on Foundry Connect, reads the
-  ones that fit the task and applies them, naming the version it used. It reads them live from the
-  server, only those your account can read, and shows a skill's history on request. A lab skill
-  never replaces your yes.
+- **foundry-lab-skills**: finds the skills your lab keeps in Cortex on Foundry Connect, and
+  shows you the full text of the one you pick. Other people write these skills, so Claude follows
+  none of it, and saves it to your skills folder only after you say yes. A newer version is shown
+  and approved again. It looks only when you ask, and only at skills your account can read.
 - **foundry-kb**: answers a question about a project or study from its knowledge base, in a
   local clone or through the server, and can save a note to it after your yes.
   It reads the brief, searches the raw sources and claims, gets every number and plot from a
