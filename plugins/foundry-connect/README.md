@@ -103,6 +103,9 @@ of them. Every one acts only with your Foundry Connect account and permissions.
   permanent, so it cannot be edited or published again. `capture_process_example` saves a run as
   the revision's example, which that commit includes. `deprecate_process_revision` marks a
   published revision as replaced.
+  `export_process_revision` and `export_pipeline_revision` commit and push a process, or a pipeline
+  with every process it uses, to its connected git repository. `validate_process_revision` records a
+  check result on a revision and changes nothing else.
 - **Change access.** `update_run` sets who can see a run: only you, a group you belong to, or
   everyone on the instance. `create_collection` sets permission lists on a new metadata
   collection, `create_metadata_record` can set who can see a new metadata record, and
@@ -129,6 +132,14 @@ of them. Every one acts only with your Foundry Connect account and permissions.
 - **Add to a shared knowledge base.** `save_knowledge_note` saves a note, or a new version of one, in
   a knowledge base you can write to. Everyone who can open that knowledge base can read it. Older
   versions are kept.
+- **Change lab skills.** These tools change skills other people may read. `skill_create`,
+  `skill_update`, `skill_move`, `skill_delete` and `skill_revert` add, overwrite, move, delete and
+  put back skills. `skill_tree_create`, `skill_tree_update`, `skill_tree_delete` and
+  `skill_tree_restore` do the same for a whole tree of skills. `skill_editor_add` and
+  `skill_editor_remove` change who can edit a tree, `skill_scope_manager_add` and
+  `skill_scope_manager_remove` change who decides for a group or organization, and
+  `skill_set_inclusion` changes which skills its members see. `skill_set_active` switches a skill on
+  or off for you alone.
 - **Change what everyone sees.** `create_menu_group` adds a process menu group,
   `create_process_parameter` adds a process parameter, and `create_metadata_field` adds a
   metadata field. Each one is a shared definition that every user of the instance sees.
